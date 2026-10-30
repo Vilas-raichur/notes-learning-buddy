@@ -396,3 +396,39 @@ document.getElementById("back-from-about").addEventListener("click", () => {
     document.getElementById("about-panel").classList.add("hidden");
     document.getElementById("ask-view").classList.remove("hidden");
 });
+
+
+document.getElementById("delete-account-toggle").addEventListener("click", () => {
+    document.getElementById("profile-popover").classList.add("hidden");
+    document.getElementById("app-section").classList.add("hidden");
+    document.getElementById("delete-account-section").classList.remove("hidden");
+    window.scrollTo(0, 0);
+});
+
+document.getElementById("back-from-delete").addEventListener("click", () => {
+    document.getElementById("delete-account-section").classList.add("hidden");
+    document.getElementById("app-section").classList.remove("hidden");
+    document.getElementById("delete-account-form").reset();
+    document.getElementById("delete-confirm-btn").disabled = true;
+});
+
+document.getElementById("delete-confirm-input").addEventListener("input", (e) => {
+    document.getElementById("delete-confirm-btn").disabled = e.target.value !== "DELETE";
+});
+
+document.getElementById("delete-account-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const response = await authFetch("/me", { method: "DELETE" });
+    if (!response) return;
+
+    const messageEl = document.getElementById("delete-account-message");
+
+    if (response.ok) {
+        localStorage.removeItem("access_token");
+        messageEl.textContent = "Account deleted. Redirecting...";
+        setTimeout(() => location.reload(), 1500);
+    } else {
+        messageEl.textContent = "Something went wrong. Please try again.";
+    }
+});

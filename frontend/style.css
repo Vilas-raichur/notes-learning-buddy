@@ -455,3 +455,28 @@ form input:focus { outline: none; border-color: var(--highlight); }
 }
 
 .about-footer a:hover { background: var(--highlight-soft); }
+
+.btn-danger-solid {
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--error);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-danger-solid:disabled {
+    background: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+#delete-account-message {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 14px;
+    min-height: 16px;
+    color: var(--error);
+}
