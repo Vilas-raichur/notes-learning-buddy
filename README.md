@@ -34,8 +34,7 @@ See DECISIONS.md for the trade-offs, bugs, and fixes behind the project.
 
 ## Future work
 
-Section-aware and token-aware chunking, hybrid keyword and semantic search, reranking, multilingual embeddings, deployment.
-
+Section-aware and token-aware chunking, hybrid keyword and semantic search, reranking, multilingual embeddings, a lighter embedding setup (Chroma's ONNX embedder) to cut startup time, deployment.
 ## Running locally (for the author, or with my written permission)
 
 Developed and tested on Windows 10 with Python 3.11.

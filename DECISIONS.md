@@ -32,3 +32,7 @@ Instead of running a separate frontend server and configuring CORS, I mount the 
 
 ## Avatar colors: email hash instead of signup-order rotation
 Each user's avatar color is picked by hashing their email into a four-color palette. This is stateless and needs no extra request, but it can't guarantee distinct colors: with three accounts, all three differ only about 37.5% of the time, so repeats are normal. Rotating by database ID would guarantee distinct colors for consecutive signups, but it depends on signup order and needs an extra request after login. I chose the hash because a repeated avatar color has no real cost.
+
+
+## Startup time is dominated by importing the machine-learning libraries
+Starting the server takes several minutes on my laptop. Timing each import separately showed about 130 s in total, of which torch, transformers and sentence-transformers account for about 117 s (90%); loading the embedding model takes only 7.6 s and chromadb 5.4 s. Nothing in my own code is slow. I did not change it: once running, the server stays up, and avoiding --reload and avoiding saving .py files while it runs prevents repeat restarts. A possible fix is replacing sentence-transformers with Chroma's ONNX build of the same all-MiniLM-L6-v2 model, which would skip those imports; I confirmed the class exists in my Chroma version but have not tested its speed or whether its vectors match, so I would re-embed documents and re-check answers before adopting it.
